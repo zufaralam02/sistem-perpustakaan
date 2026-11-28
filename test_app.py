@@ -74,6 +74,8 @@ class TestSistemPerpustakaan(unittest.TestCase):
     def test_member_email_tidak_valid_ditolak(self):
         with self.assertRaises(ValueError):
             Member("MEM-10", "Budi", "budi-tanpa-at", "08123456789")
+        with self.assertRaises(ValueError):
+            Member("MEM-11", "Budi", "budi@tanpadomain", "08123456789")
 
     def test_loan_jatuh_tempo_sebelum_pinjam_ditolak(self):
         with self.assertRaises(ValueError):
@@ -87,6 +89,7 @@ class TestSistemPerpustakaan(unittest.TestCase):
     def test_denda_reguler(self):
         self.assertEqual(DendaReguler().hitung_denda(3, 1000), 3000)
         self.assertEqual(DendaReguler().hitung_denda(3, 1500), 4500)
+        self.assertEqual(DendaReguler().hitung_denda(3, 0), 0)
         self.assertEqual(DendaReguler().hitung_denda(0, 1000), 0)
 
     def test_denda_referensi(self):

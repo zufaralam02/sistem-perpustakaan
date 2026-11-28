@@ -305,10 +305,11 @@ class PerpustakaanManager:
                 if hari_telat > 0:
                     strategi = pilih_strategi_denda(nama_kategori)
                     total_denda = strategi.hitung_denda(hari_telat, fine_rate)
-                    cur.execute(
-                        "INSERT INTO fines (loan_detail_id, days_late, amount, paid_status) VALUES (%s, %s, %s, 'unpaid');",
-                        (loan_detail_id, hari_telat, total_denda),
-                    )
+                    if total_denda > 0:
+                        cur.execute(
+                            "INSERT INTO fines (loan_detail_id, days_late, amount, paid_status) VALUES (%s, %s, %s, 'unpaid');",
+                            (loan_detail_id, hari_telat, total_denda),
+                        )
 
             conn.commit()
             return {"hari_telat": hari_telat, "denda": total_denda}

@@ -165,9 +165,10 @@ class Member(BaseModel):
 
     @email.setter
     def email(self, value):
-        if not value or "@" not in value:
+        val = (value or "").strip().lower()
+        if not val or "@" not in val or "." not in val.split("@")[-1] or " " in val:
             raise ValueError("Format email tidak valid.")
-        self.__email = value.strip().lower()
+        self.__email = val
 
     @property
     def phone(self):

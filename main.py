@@ -51,7 +51,9 @@ class SistemPerpustakaanApp(tk.Tk):
         bar.pack(fill=tk.X, pady=(0, 6))
         ttk.Label(bar, text="Cari Buku:").pack(side=tk.LEFT)
         self.var_cari = tk.StringVar()
-        ttk.Entry(bar, textvariable=self.var_cari, width=28).pack(side=tk.LEFT, padx=6)
+        e_cari = ttk.Entry(bar, textvariable=self.var_cari, width=28)
+        e_cari.pack(side=tk.LEFT, padx=6)
+        e_cari.bind("<Return>", lambda _e: self._load_buku())
         ttk.Button(bar, text="Cari", command=self._load_buku).pack(side=tk.LEFT)
         ttk.Button(bar, text="Refresh", command=self.refresh_semua).pack(side=tk.RIGHT)
 
@@ -120,6 +122,7 @@ class SistemPerpustakaanApp(tk.Tk):
         ttk.Button(fk, text="Hapus", command=self._hapus_kategori).pack(side=tk.LEFT, padx=3)
 
     def _load_kategori(self):
+        self.sel_cat_id = None
         self._cat_rows = self.mgr.get_categories()
         self.tree_kat.delete(*self.tree_kat.get_children())
         labels = []
@@ -129,6 +132,8 @@ class SistemPerpustakaanApp(tk.Tk):
         self.cb_kat["values"] = labels
         if labels and self.v_kat.get() not in labels:
             self.v_kat.set(labels[0])
+        elif not labels:
+            self.v_kat.set("")
 
     def _pilih_kategori(self, _e):
         sel = self.tree_kat.selection()
@@ -150,6 +155,7 @@ class SistemPerpustakaanApp(tk.Tk):
         try:
             self.mgr.add_category(Category(self.vk_nama.get(), tarif))
             self.vk_nama.set("")
+            self.vk_tarif.set("1000")
             self.refresh_semua()
             messagebox.showinfo("Sukses", "Kategori ditambahkan.")
         except Exception as exc:
@@ -173,17 +179,20 @@ class SistemPerpustakaanApp(tk.Tk):
 
     def _hapus_kategori(self):
         if not self.sel_cat_id:
+            messagebox.showwarning("Info", "Pilih kategori dari tabel dulu.")
             return
         try:
             self.mgr.delete_category(self.sel_cat_id)
             self.sel_cat_id = None
             self.vk_nama.set("")
+            self.vk_tarif.set("1000")
             self.refresh_semua()
             messagebox.showinfo("Sukses", "Kategori dihapus.")
         except Exception as exc:
             messagebox.showerror("Error", str(exc))
 
     def _load_buku(self):
+        self.sel_book_id = None
         self._book_rows = self.mgr.get_books(self.var_cari.get())
         self.tree_buku.delete(*self.tree_buku.get_children())
         for r in self._book_rows:
@@ -207,7 +216,18 @@ class SistemPerpustakaanApp(tk.Tk):
                     self.v_kat.set(lbl)
                     break
 
+    def _reset_form_buku(self):
+        self.sel_book_id = None
+        self.v_isbn.set("")
+        self.v_judul.set("")
+        self.v_penulis.set("")
+        self.v_total.set("1")
+        self.v_avail.set("1")
+
     def _tambah_buku(self):
+        if not self.v_kat.get():
+            messagebox.showerror("Error", "Pilih kategori buku terlebih dahulu.")
+            return
         try:
             cat_id = int(self.v_kat.get().split(" - ")[0])
             total = int(self.v_total.get().strip())
@@ -217,6 +237,7 @@ class SistemPerpustakaanApp(tk.Tk):
             return
         try:
             self.mgr.add_book(Book(self.v_isbn.get(), self.v_judul.get(), self.v_penulis.get(), cat_id, total, avail))
+            self._reset_form_buku()
             self.refresh_semua()
             messagebox.showinfo("Sukses", "Buku ditambahkan.")
         except Exception as exc:
@@ -225,6 +246,9 @@ class SistemPerpustakaanApp(tk.Tk):
     def _ubah_buku(self):
         if not self.sel_book_id:
             messagebox.showwarning("Info", "Pilih buku dari tabel dulu.")
+            return
+        if not self.v_kat.get():
+            messagebox.showerror("Error", "Pilih kategori buku terlebih dahulu.")
             return
         try:
             cat_id = int(self.v_kat.get().split(" - ")[0])
@@ -244,10 +268,11 @@ class SistemPerpustakaanApp(tk.Tk):
 
     def _hapus_buku(self):
         if not self.sel_book_id:
+            messagebox.showwarning("Info", "Pilih buku dari tabel dulu.")
             return
         try:
             self.mgr.delete_book(self.sel_book_id)
-            self.sel_book_id = None
+            self._reset_form_buku()
             self.refresh_semua()
             messagebox.showinfo("Sukses", "Buku dihapus.")
         except Exception as exc:
@@ -297,6 +322,7 @@ class SistemPerpustakaanApp(tk.Tk):
         ttk.Button(btns, text="Lihat Riwayat Peminjaman", command=self._lihat_riwayat).pack(side=tk.LEFT, padx=14)
 
     def _load_anggota(self):
+        self.sel_member_id = None
         self._member_rows = self.mgr.get_members()
         self.tree_anggota.delete(*self.tree_anggota.get_children())
         for r in self._member_rows:
@@ -316,9 +342,18 @@ class SistemPerpustakaanApp(tk.Tk):
             self.vm_telp.set(row[4])
             self.vm_status.set(row[5])
 
+    def _reset_form_anggota(self):
+        self.sel_member_id = None
+        self.vm_kode.set("")
+        self.vm_nama.set("")
+        self.vm_email.set("")
+        self.vm_telp.set("")
+        self.vm_status.set("active")
+
     def _tambah_anggota(self):
         try:
             self.mgr.add_member(Member(self.vm_kode.get(), self.vm_nama.get(), self.vm_email.get(), self.vm_telp.get(), self.vm_status.get()))
+            self._reset_form_anggota()
             self.refresh_semua()
             messagebox.showinfo("Sukses", "Anggota ditambahkan.")
         except Exception as exc:
@@ -326,6 +361,7 @@ class SistemPerpustakaanApp(tk.Tk):
 
     def _ubah_anggota(self):
         if not self.sel_member_id:
+            messagebox.showwarning("Info", "Pilih anggota dari tabel dulu.")
             return
         try:
             self.mgr.update_member(
@@ -338,10 +374,11 @@ class SistemPerpustakaanApp(tk.Tk):
 
     def _hapus_anggota(self):
         if not self.sel_member_id:
+            messagebox.showwarning("Info", "Pilih anggota dari tabel dulu.")
             return
         try:
             self.mgr.delete_member(self.sel_member_id)
-            self.sel_member_id = None
+            self._reset_form_anggota()
             self.refresh_semua()
             messagebox.showinfo("Sukses", "Anggota dihapus.")
         except Exception as exc:
@@ -415,12 +452,16 @@ class SistemPerpustakaanApp(tk.Tk):
         self.cb_t_member["values"] = m_labels
         if m_labels and self.vt_member.get() not in m_labels:
             self.vt_member.set(m_labels[0])
+        elif not m_labels:
+            self.vt_member.set("")
 
         books = self.mgr.get_books()
         b_labels = [f"{b[0]} | {b[2]} (Stok: {b[5]})" for b in books]
         self.cb_t_buku["values"] = b_labels
         if b_labels and self.vt_buku.get() not in b_labels:
             self.vt_buku.set(b_labels[0])
+        elif not b_labels:
+            self.vt_buku.set("")
 
         self.tree_aktif.delete(*self.tree_aktif.get_children())
         for r in self.mgr.get_active_loans():
@@ -431,6 +472,9 @@ class SistemPerpustakaanApp(tk.Tk):
             self.tree_denda.insert("", tk.END, iid=str(r[0]), values=(r[0], r[1], r[2], r[3], r[4], f"Rp{r[5]:,}", r[6]))
 
     def _proses_pinjam(self):
+        if not self.vt_member.get() or not self.vt_buku.get():
+            messagebox.showwarning("Info", "Pilih anggota dan buku terlebih dahulu.")
+            return
         try:
             member_id = int(self.vt_member.get().split(" | ")[0])
             book_id = int(self.vt_buku.get().split(" | ")[0])
@@ -463,6 +507,7 @@ class SistemPerpustakaanApp(tk.Tk):
     def _bayar_denda(self):
         sel = self.tree_denda.selection()
         if not sel:
+            messagebox.showwarning("Info", "Pilih denda dari tabel dulu.")
             return
         try:
             self.mgr.bayar_denda(int(sel[0]))
