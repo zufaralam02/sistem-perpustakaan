@@ -20,8 +20,7 @@ sistem-perpustakaan/
 │   ├── 01_schema_seed.sql   # DDL 6 tabel 3NF, 1 trigger, dan data awal
 │   └── 02_queries.sql       # 4 query kompleks (JOIN, agregasi, subquery)
 └── docs/
-    ├── Laporan_UAS_SBD_Sistem_Perpustakaan.docx
-    ├── Laporan_UAS_PBO_Sistem_Perpustakaan.docx
+    ├── Laporan_UAS_Terintegrasi_SBD_PBO_Sistem_Perpustakaan.docx
     ├── Presentasi_UAS_Sistem_Perpustakaan.pptx
     ├── erd.png
     └── uml.png
