@@ -72,10 +72,9 @@ class TestSistemPerpustakaan(unittest.TestCase):
             Book("978-1", "Clean Code", "Martin", 1, total_copies=2, available_copies=5)
 
     def test_member_email_tidak_valid_ditolak(self):
-        with self.assertRaises(ValueError):
-            Member("MEM-10", "Budi", "budi-tanpa-at", "08123456789")
-        with self.assertRaises(ValueError):
-            Member("MEM-11", "Budi", "budi@tanpadomain", "08123456789")
+        for email_salah in ("budi-tanpa-at", "budi@tanpadomain", "@uph.edu", "budi@uph.", "a@b@c.com"):
+            with self.assertRaises(ValueError):
+                Member("MEM-10", "Budi", email_salah, "08123456789")
 
     def test_loan_jatuh_tempo_sebelum_pinjam_ditolak(self):
         with self.assertRaises(ValueError):

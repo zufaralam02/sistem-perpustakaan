@@ -166,7 +166,15 @@ class Member(BaseModel):
     @email.setter
     def email(self, value):
         val = (value or "").strip().lower()
-        if not val or "@" not in val or "." not in val.split("@")[-1] or " " in val:
+        bagian = val.split("@")
+        if (
+            len(bagian) != 2
+            or not bagian[0]
+            or "." not in bagian[1]
+            or bagian[1].startswith(".")
+            or bagian[1].endswith(".")
+            or " " in val
+        ):
             raise ValueError("Format email tidak valid.")
         self.__email = val
 
