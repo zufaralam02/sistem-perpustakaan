@@ -775,11 +775,22 @@ html, body {
 
 /* Print-PDF Support for Reveal.js (?print-pdf) */
 @media print {
+  html, body {
+    overflow: visible !important;
+    height: auto !important;
+  }
   .atlas-rail, .atlas-footer {
     display: none !important;
   }
   .reveal-viewport {
-    top: 0;
-    bottom: 0;
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    height: auto !important;
+  }
+  .reveal .slides section {
+    padding: 48px 68px !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
   }
 }
