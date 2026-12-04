@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Perpustakaan - UAS Terintegrasi SBD &amp; PBO UPH</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Persistent 3-Act Top Presenter Rail (3 Presenters Hadir) -->
+  <header class="atlas-rail" aria-label="Navigasi 3 Babak Presenter">
+    <button class="act-btn is-active" data-act="0" data-slide="0" type="button">
+      <span class="act-meta">01 · DAVIN SAFERO (~4,5 MNT)</span>
+      <span class="act-name">Masalah, Aturan &amp; Desain SBD</span>
+    </button>
+    <button class="act-btn" data-act="1" data-slide="4" type="button">
+      <span class="act-meta">02 · ROFIIF ZUFAR ALLAM (~4,5 MNT)</span>
+      <span class="act-name">Arsitektur PBO, OOP &amp; Testing</span>
+    </button>
+    <button class="act-btn" data-act="2" data-slide="8" type="button">
+      <span class="act-meta">03 · M. FIRMANSYA EFFENDI (~4 MNT)</span>
+      <span class="act-name">Demo Live &amp; Penutup</span>
+    </button>
+  </header>
+
+  <!-- Reveal.js 16:9 Presentation Stage -->
+  <div class="reveal-viewport">
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- ============================================================ -->
+        <!-- BABAK 1: DAVIN SAFERO (Slide 1-4 · ~4,5 menit)               -->
+        <!-- ============================================================ -->
+
+        <!-- SLIDE 1: Cover / Thesis -->
+        <section class="slide-contours" data-act="0" data-presenter="Davin Safero (01085250016)">
+          <div class="split-cover">
+            <div>
+              <h1>Sistem Peminjaman &amp; Pengembalian Buku Perpustakaan</h1>
+              <p class="lead">Aplikasi desktop berbasis Python 3.13 (OOP), Tkinter, dan PostgreSQL 18 (<code>perpustakaan_db</code>) yang menyatukan integritas transaksi ACID dengan arsitektur berorientasi objek.</p>
+              <div class="markers-row">
+                <div>
+                  <div class="metric-val">6 Tabel</div>
+                  <div class="metric-lbl">Skema 3NF, 31 kolom aktif &amp; 1 trigger otomatis</div>
+                </div>
+                <div>
+                  <div class="metric-val sage">12 / 12</div>
+                  <div class="metric-lbl">Unit test <code>unittest</code> lulus dalam 0,001 detik</div>
+                </div>
+                <div>
+                  <div class="metric-val sage">2 Pattern</div>
+                  <div class="metric-lbl">Singleton DB &amp; Strategy Pattern denda</div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="divider-left">
+              <div class="plate-caption">
+                <span>Arsitektur Sistem · perpustakaan_db</span>
+                <span>UAS SBD &amp; PBO</span>
+              </div>
+              <div class="compare-stack">
+                <div class="compare-line">
+                  <div>
+                    <div class="state-tag pruned">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+                      PENCATATAN MANUAL
+                    </div>
+                    <div class="big-figure pruned">Rawan Salah</div>
+                  </div>
+                  <div class="compare-note">stok tidak sinkron<br><strong>denda &amp; riwayat lambat</strong></div>
+                </div>
+                <div class="compare-line">
+                  <div>
+                    <div class="state-tag optimal">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+                      SISTEM PERPUSTAKAAN
+                    </div>
+                    <div class="big-figure optimal">100% ACID</div>
+                  </div>
+                  <div class="compare-note"><strong>FOR UPDATE + ROLLBACK</strong><br><strong>Trigger</strong> + Strategy denda</div>
+                </div>
+              </div>
+
+              <div class="atlas-plate" style="padding:14px 16px;">
+                <svg viewBox="0 0 460 156" width="100%" height="156" role="img" aria-label="Diagram alur arsitektur 4 lapis Sistem Perpustakaan">
+                  <rect x="10" y="24" width="122" height="58" fill="#FAF7F0" stroke="#1D3545" stroke-width="2"/>
+                  <text x="71" y="47" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#1D3545">main.py</text>
+                  <text x="71" y="65" text-anchor="middle" font-family="Atkinson Hyperlegible" font-size="12" fill="#536672">GUI Tkinter 4 Tab</text>
+
+                  <rect x="166" y="24" width="132" height="58" fill="#1D3545"/>
+                  <text x="232" y="47" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FAF7F0">manager.py</text>
+                  <text x="232" y="65" text-anchor="middle" font-family="Atkinson Hyperlegible" font-size="12" fill="#E3A79E">CRUD + ACID + %s</text>
+
+                  <rect x="332" y="24" width="118" height="58" fill="#FAF7F0" stroke="#B8332A" stroke-width="2"/>
+                  <text x="391" y="47" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#B8332A">PostgreSQL 18</text>
+                  <text x="391" y="65" text-anchor="middle" font-family="Atkinson Hyperlegible" font-size="12" fill="#2C414E">6 Tabel + Trigger</text>
+
+                  <rect x="78" y="106" width="136" height="38" fill="#EBE5D8" stroke="#4D6B59" stroke-width="1.5"/>
+                  <text x="146" y="129" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#4D6B59">models.py (OOP)</text>
+
+                  <rect x="246" y="106" width="136" height="38" fill="#EBE5D8" stroke="#4D6B59" stroke-width="1.5"/>
+                  <text x="314" y="129" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#4D6B59">db.py (Singleton)</text>
+
+                  <path d="M132 53 L166 53" stroke="#1D3545" stroke-width="2"/>
+                  <path d="M298 53 L332 53" stroke="#B8332A" stroke-width="2"/>
+                  <path d="M200 82 L170 106" stroke="#4D6B59" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <path d="M264 82 L294 106" stroke="#4D6B59" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <polygon points="166,53 158,49 158,57" fill="#1D3545"/>
+                  <polygon points="332,53 324,49 324,57" fill="#B8332A"/>
+                </svg>
+              </div>
+            </aside>
+          </div>
+          <aside class="notes">
+            <strong>[Davin · 1 menit]</strong> Selamat pagi/siang Bapak dan Ibu dosen. Kami dari kelompok UAS Terintegrasi SBD dan PBO (4 anggota: Yohannes, Davin, Rofiif, Firmansya; hari ini presentasi dibawakan bertiga karena Yohannes sedang berada di Yogyakarta). Kami membangun aplikasi desktop Sistem Perpustakaan memakai Python 3.13, Tkinter, dan PostgreSQL 18 dengan 6 tabel 3NF, 1 trigger, transaksi ACID, 4 pilar OOP, 2 design pattern, dan 12 unit test yang seluruhnya lulus.
+          </aside>
+        </section>
+
+        <!-- SLIDE 2: Latar Belakang, Fitur Utama & Aturan Bisnis -->
+        <section data-act="0" data-presenter="Davin Safero (01085250016)">
+          <h2>Latar Belakang, Fitur &amp; Aturan Bisnis</h2>
+          <div class="split-2">
+            <div>
+              <p>Pencatatan perpustakaan manual sering memicu <strong>selisih stok buku</strong>, <strong>salah hitung denda</strong>, dan sulitnya melacak histori peminjaman anggota.</p>
+              <ul class="point-list" style="margin-top:20px;">
+                <li>
+                  <svg class="point-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+                  <div><strong>4 Tab GUI Tkinter:</strong> Buku &amp; Kategori, Anggota (+Dialog Riwayat), Pinjam/Kembali/Denda (ACID), dan Laporan Agregasi.</div>
+                </li>
+                <li>
+                  <svg class="point-icon sage" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <div><strong>Validasi Berlapis &amp; Aman:</strong> Validasi di setter OOP (<code>models.py</code>) + constraint PostgreSQL + seluruh query memakai parameterized <code>%s</code>.</div>
+                </li>
+                <li>
+                  <svg class="point-icon sage" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                  <div><strong>CRUD Lengkap:</strong> Tambah, ubah, hapus, dan pencarian cepat (<code>ILIKE</code> + pintasan Enter) untuk Kategori, Buku, dan Anggota.</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="atlas-plate">
+              <div class="plate-caption">
+                <span>Aturan Bisnis Wajib</span>
+                <span>Enforced DB + OOP</span>
+              </div>
+              <table class="atlas-table">
+                <thead>
+                  <tr>
+                    <th style="width:36%;">Aturan</th>
+                    <th>Ketentuan Sistem</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Durasi Pinjam</strong></td>
+                    <td>Standar <strong class="mono">7 hari</strong> (<code>due_date = loan_date + 7</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kuota Aktif</strong></td>
+                    <td>Maksimal <strong class="mono">3 buku</strong> aktif bersamaan per anggota.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Syarat Anggota</strong></td>
+                    <td>Status wajib <code>active</code> &amp; bebas denda <code>unpaid</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stok &amp; Unik</strong></td>
+                    <td>Stok &gt; 0; dilarang pinjam judul sama ganda bersamaan.</td>
+                  </tr>
+                  <tr class="is-highlight">
+                    <td><strong>Tarif Denda</strong></td>
+                    <td>Berbasis <code>categories.fine_rate</code>: Reguler <strong>Rp1.000/hr</strong>; Referensi min. <strong>Rp2.000/hr</strong>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Davin · 1 menit]</strong> Aplikasi menyatukan pengelolaan Buku, Kategori, Anggota, Transaksi Pinjam-Kembali, Denda, dan Laporan ke dalam 4 tab desktop Tkinter. Semua aturan bisnis di tabel kanan dikunci ganda: di validasi objek OOP sebelum masuk query, serta di constraint database dan transaksi ACID.
+          </aside>
+        </section>
+
+        <!-- SLIDE 3: Normalisasi UNF-3NF & ERD 6 Tabel -->
+        <section data-act="0" data-presenter="Davin Safero (01085250016)">
+          <h2>Desain SBD: Normalisasi 3NF &amp; ERD 6 Tabel</h2>
+          <div class="split-wide-right">
+            <div>
+              <table class="atlas-table">
+                <thead>
+                  <tr>
+                    <th style="width:20%;">Tahap</th>
+                    <th>Masalah &amp; Hasil Normalisasi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono"><strong>UNF</strong></td>
+                    <td>Kartu pinjam manual mencampur anggota, daftar buku berulang (<em>repeating group</em>), kategori, &amp; denda.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>1NF</strong></td>
+                    <td>Pecah <em>repeating group</em> jadi sel atomik dengan PK komposit <code>(loan_id, book_id)</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>2NF</strong></td>
+                    <td>Hapus <em>partial dependency</em> ke 3 tabel: <code>loans_2NF</code>, <code>books_2NF</code>, <code>loan_details_2NF</code>.</td>
+                  </tr>
+                  <tr class="is-highlight">
+                    <td class="mono"><strong>3NF</strong></td>
+                    <td>Hapus <em>transitive dependency</em> (anggota, kategori) &amp; pisah denda opsional (0..1) menjadi <strong>6 tabel final</strong>.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p style="font-size:15px;margin-top:14px;color:var(--sage);"><strong>31 kolom aktif</strong> terpakai 100% di aplikasi; dilengkapi PK <code>SERIAL</code>, FK <code>RESTRICT/CASCADE</code>, <code>UNIQUE</code>, &amp; <code>CHECK</code>.</p>
+            </div>
+
+            <div class="atlas-plate" style="padding:18px 20px;">
+              <div class="plate-caption">
+                <span>ERD · perpustakaan_db (3NF)</span>
+                <span>01_schema_seed.sql</span>
+              </div>
+              <svg viewBox="0 0 600 326" width="100%" height="320" role="img" aria-label="Entity Relationship Diagram 6 tabel perpustakaan_db">
+                <!-- CATEGORIES -->
+                <rect x="8" y="8" width="166" height="84" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.8"/>
+                <rect x="8" y="8" width="166" height="24" fill="#1D3545"/>
+                <text x="18" y="24" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FAF7F0">CATEGORIES</text>
+                <text x="16" y="48" font-family="JetBrains Mono" font-size="10.5" fill="#B8332A" font-weight="700">PK category_id</text>
+                <text x="16" y="65" font-family="JetBrains Mono" font-size="10.5" fill="#1D3545">UK name (NOT NULL)</text>
+                <text x="16" y="82" font-family="JetBrains Mono" font-size="10.5" fill="#4D6B59">   fine_rate (&gt;= 0)</text>
+
+                <!-- BOOKS -->
+                <rect x="8" y="138" width="166" height="148" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.8"/>
+                <rect x="8" y="138" width="166" height="24" fill="#1D3545"/>
+                <text x="18" y="154" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FAF7F0">BOOKS</text>
+                <text x="16" y="178" font-family="JetBrains Mono" font-size="10.5" fill="#B8332A" font-weight="700">PK book_id</text>
+                <text x="16" y="195" font-family="JetBrains Mono" font-size="10.5" fill="#1D3545">UK isbn</text>
+                <text x="16" y="212" font-family="JetBrains Mono" font-size="10.5" fill="#2C414E">   title, author</text>
+                <text x="16" y="229" font-family="JetBrains Mono" font-size="10.5" fill="#4D6B59">FK category_id</text>
+                <text x="16" y="246" font-family="JetBrains Mono" font-size="10.5" fill="#2C414E">   total_copies (&gt;=0)</text>
+                <text x="16" y="263" font-family="JetBrains Mono" font-size="10.5" fill="#B8332A">   avail_copies 0..tot</text>
+
+                <!-- MEMBERS -->
+                <rect x="214" y="8" width="168" height="114" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.8"/>
+                <rect x="214" y="8" width="168" height="24" fill="#1D3545"/>
+                <text x="224" y="24" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FAF7F0">MEMBERS</text>
+                <text x="222" y="48" font-family="JetBrains Mono" font-size="10.5" fill="#B8332A" font-weight="700">PK member_id</text>
+                <text x="222" y="65" font-family="JetBrains Mono" font-size="10.5" fill="#1D3545">UK member_code</text>
+                <text x="222" y="82" font-family="JetBrains Mono" font-size="10.5" fill="#1D3545">UK email</text>
+                <text x="222" y="99" font-family="JetBrains Mono" font-size="10.5" fill="#2C414E">   full_name, phone</text>
+                <text x="222" y="114" font-family="JetBrains Mono" font-size="10.5" fill="#4D6B59">   status (active/inact)</text>
+
+                <!-- LOANS -->
+                <rect x="424" y="8" width="168" height="114" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.8"/>
+                <rect x="424" y="8" width="168" height="24" fill="#1D3545"/>
+                <text x="434" y="24" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FAF7F0">LOANS</text>
+                <text x="432" y="48" font-family="JetBrains Mono" font-size="10.5" fill="#B8332A" font-weight="700">PK loan_id</text>
+                <text x="432" y="65" font-family="JetBrains Mono" font-size="10.5" fill="#4D6B59">FK member_id</text>
+                <text x="432" y="82" font-family="JetBrains Mono" font-size="10.5" fill="#2C414E">   loan_date</text>
+                <text x="432" y="99" font-family="JetBrains Mono" font-size="10.5" fill="#2C414E">   due_date &gt;= loan</text>
+                <text x="432" y="114" font-family="JetBrains Mono" font-size="10.5" fill="#B8332A">   status (trigger)</text>
+
+                <!-- LOAN_DETAILS -->
+                <rect x="214" y="170" width="168" height="116" fill="#FAF7F0" stroke="#B8332A" stroke-width="2"/>
+                <rect x="214" y="170" width="168" height="24" fill="#B8332A"/>
+                <text x="224" y="186" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FAF7F0">LOAN_DETAILS</text>
+                <text x="222" y="210" font-family="JetBrains Mono" font-size="10.5" fill="#B8332A" font-weight="700">PK loan_detail_id</text>
+                <text x="222" y="227" font-family="JetBrains Mono" font-size="10.5" fill="#4D6B59">FK loan_id (UK pair)</text>
+                <text x="222" y="244" font-family="JetBrains Mono" font-size="10.5" fill="#4D6B59">FK book_id (UK pair)</text>
+                <text x="222" y="261" font-family="JetBrains Mono" font-size="10.5" fill="#2C414E">   return_date</text>
+                <text x="222" y="278" font-family="JetBrains Mono" font-size="10.5" fill="#1D3545">   status (borr/ret)</text>
+
+                <!-- FINES -->
+                <rect x="424" y="170" width="168" height="116" fill="#FAF7F0" stroke="#4D6B59" stroke-width="1.8"/>
+                <rect x="424" y="170" width="168" height="24" fill="#4D6B59"/>
+                <text x="434" y="186" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FAF7F0">FINES</text>
+                <text x="432" y="210" font-family="JetBrains Mono" font-size="10.5" fill="#B8332A" font-weight="700">PK fine_id</text>
+                <text x="432" y="227" font-family="JetBrains Mono" font-size="10.5" fill="#4D6B59">FK loan_detail_id UK</text>
+                <text x="432" y="244" font-family="JetBrains Mono" font-size="10.5" fill="#2C414E">   days_late (&gt; 0)</text>
+                <text x="432" y="261" font-family="JetBrains Mono" font-size="10.5" fill="#2C414E">   amount (&gt; 0)</text>
+                <text x="432" y="278" font-family="JetBrains Mono" font-size="10.5" fill="#1D3545">   paid_status</text>
+
+                <!-- Relations -->
+                <line x1="91" y1="92" x2="91" y2="138" stroke="#1D3545" stroke-width="1.8"/>
+                <text x="98" y="114" font-family="JetBrains Mono" font-size="9.5" fill="#4D6B59">1..N RESTRICT</text>
+                <line x1="382" y1="64" x2="424" y2="64" stroke="#1D3545" stroke-width="1.8"/>
+                <text x="386" y="56" font-family="JetBrains Mono" font-size="9.5" fill="#4D6B59">1:N</text>
+                <line x1="174" y1="226" x2="214" y2="226" stroke="#1D3545" stroke-width="1.8"/>
+                <text x="177" y="218" font-family="JetBrains Mono" font-size="9.5" fill="#4D6B59">1:N</text>
+                <path d="M508 122 L508 144 L298 144 L298 170" fill="none" stroke="#B8332A" stroke-width="2"/>
+                <text x="394" y="139" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#B8332A">1..N CASCADE</text>
+                <line x1="382" y1="226" x2="424" y2="226" stroke="#4D6B59" stroke-width="1.8"/>
+                <text x="385" y="218" font-family="JetBrains Mono" font-size="9.5" fill="#4D6B59">0..1</text>
+
+                <rect x="8" y="298" width="584" height="24" fill="#EBE5D8"/>
+                <text x="300" y="314" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#1D3545">Trigger trg_status_pinjam: otomatis ubah loans.status = 'returned' bila semua detail kembali</text>
+              </svg>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Davin · 1,5 menit]</strong> Perancangan basis data dimulai dari kartu pinjam manual yang masih UNF, lalu dinormalisasi hingga 3NF sehingga terbentuk 6 tabel bebas anomali insert, update, dan delete. Relasi master memakai ON DELETE RESTRICT agar histori tidak rusak, sedangkan detail transaksi memakai CASCADE.
+          </aside>
+        </section>
+
+        <!-- SLIDE 4: Trigger, Transaksi ACID & 4 Query Kompleks -->
+        <section data-act="0" data-presenter="Davin Safero (01085250016)">
+          <h2>Trigger, Transaksi ACID &amp; 4 Query Kompleks</h2>
+          <div class="split-2">
+            <div class="atlas-plate">
+              <div class="plate-caption">
+                <span>Trigger &amp; 4 Properti ACID</span>
+                <span>manager.py + SQL</span>
+              </div>
+              <ul class="point-list" style="gap:14px;">
+                <li>
+                  <svg class="point-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  <div style="font-size:17px;"><strong>Trigger <code>trg_status_pinjam</code>:</strong> <code>AFTER UPDATE OF status ON loan_details</code> menghitung sisa buku <code>borrowed</code>; jika 0, <code>loans.status</code> otomatis jadi <code>returned</code>.</div>
+                </li>
+                <li>
+                  <svg class="point-icon sage" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                  <div style="font-size:17px;"><strong>Atomicity:</strong> <code>pinjam_buku()</code> &amp; <code>kembalikan_buku()</code> memakai <code>try/except</code> &rarr; <code>commit()</code> / <code>rollback()</code>.</div>
+                </li>
+                <li>
+                  <svg class="point-icon sage" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                  <div style="font-size:17px;"><strong>Consistency:</strong> <code>CHECK</code> stok (<code>0..total</code>), <code>due_date &gt;= loan_date</code>, FK, UNIQUE, &amp; trigger.</div>
+                </li>
+                <li>
+                  <svg class="point-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  <div style="font-size:17px;"><strong>Isolation &amp; Durability:</strong> <code>SELECT ... FOR UPDATE</code> mengunci baris stok agar tidak dipinjam ganda; permanen via WAL PostgreSQL.</div>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3>4 Query Kompleks (<code>sql/02_queries.sql</code>)</h3>
+              <table class="atlas-table" style="margin-top:12px;">
+                <thead>
+                  <tr>
+                    <th style="width:12%;">No</th>
+                    <th style="width:36%;">Laporan / Fitur</th>
+                    <th>Teknik SQL Utama</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono"><strong>Q1</strong></td>
+                    <td><strong>Buku Terpopuler</strong><br><span class="badge-sage">Tab 4 Laporan</span></td>
+                    <td><code>JOIN</code> + <code>LEFT JOIN</code> + <code>COUNT</code> + <code>GROUP BY</code> + <code>ORDER BY</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>Q2</strong></td>
+                    <td><strong>Pinjam per Bulan</strong><br><span class="badge-sage">Tab 4 Laporan</span></td>
+                    <td><code>TO_CHAR(loan_date,'YYYY-MM')</code> + <code>COUNT(DISTINCT)</code> + <code>GROUP BY</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>Q3</strong></td>
+                    <td><strong>Riwayat Anggota</strong><br><span class="badge-sage">Tab 2 Dialog</span></td>
+                    <td><strong>5-table JOIN</strong> termasuk <code>LEFT JOIN fines</code> + <code>COALESCE</code>.</td>
+                  </tr>
+                  <tr class="is-highlight">
+                    <td class="mono"><strong>Q4</strong></td>
+                    <td><strong>Di Atas Rata-Rata</strong><br><span class="badge-win">Tab 4 Laporan</span></td>
+                    <td><strong>Nested Subquery <code>AVG</code></strong> di dalam klausa <code>HAVING</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Davin · 1 menit]</strong> Di sisi SBD, kami menerapkan 1 trigger otomatis trg_status_pinjam dan transaksi ACID penuh dengan SELECT FOR UPDATE agar stok buku terakhir tidak bentrok saat dipinjam serentak. Empat query kompleks di kanan langsung terhubung ke Tab Anggota dan Tab Laporan. Selanjutnya desain PBO dan unit test akan dibawakan oleh Rofiif.
+          </aside>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- BABAK 2: ROFIIF ZUFAR ALLAM (Slide 5-8 · ~4,5 menit)         -->
+        <!-- ============================================================ -->
+
+        <!-- SLIDE 5: Arsitektur 5 File Python & UML Class Diagram -->
+        <section data-act="1" data-presenter="Rofiif Zufar Allam (01085240018)">
+          <h2>Desain PBO: 5 File Python &amp; UML Class Diagram</h2>
+          <div class="split-wide-right">
+            <div>
+              <table class="atlas-table">
+                <thead>
+                  <tr>
+                    <th style="width:30%;">File</th>
+                    <th>Peran Modular</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono"><strong>db.py</strong></td>
+                    <td><code>Database</code> (Singleton) baca <code>.env</code> &amp; buka koneksi <code>autocommit=False</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>models.py</strong></td>
+                    <td><code>BaseModel(ABC)</code>, 6 entitas OOP, &amp; <code>DendaStrategy</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>manager.py</strong></td>
+                    <td><code>PerpustakaanManager</code>: CRUD (<code>%s</code>), ACID, &amp; 3 laporan.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>main.py</strong></td>
+                    <td><code>SistemPerpustakaanApp(tk.Tk)</code>: GUI 4 tab <strong>tanpa SQL langsung</strong>.</td>
+                  </tr>
+                  <tr class="is-highlight">
+                    <td class="mono"><strong>test_app.py</strong></td>
+                    <td>12 unit test otomatis dengan modul <code>unittest</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="atlas-plate" style="padding:18px 20px;">
+              <div class="plate-caption">
+                <span>UML Class Diagram</span>
+                <span>Pemisahan Layer UI · DAO · OOP</span>
+              </div>
+              <svg viewBox="0 0 600 320" width="100%" height="312" role="img" aria-label="UML Class Diagram Sistem Perpustakaan">
+                <!-- BaseModel -->
+                <rect x="64" y="8" width="212" height="62" fill="#FAF7F0" stroke="#1D3545" stroke-width="2"/>
+                <rect x="64" y="8" width="212" height="22" fill="#1D3545"/>
+                <text x="170" y="23" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#FAF7F0">&lt;&lt;abstract&gt;&gt; BaseModel</text>
+                <text x="74" y="45" font-family="JetBrains Mono" font-size="10" fill="#2C414E"># _id: int  |  + id: property</text>
+                <text x="74" y="61" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#B8332A">+ validasi()* : None</text>
+
+                <!-- 6 Subclasses row -->
+                <g font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">
+                  <rect x="6" y="102" width="60" height="44" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.4"/>
+                  <text x="36" y="121" font-weight="700" fill="#1D3545">Category</text>
+                  <text x="36" y="137" fill="#536672">__name</text>
+
+                  <rect x="72" y="102" width="54" height="44" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.4"/>
+                  <text x="99" y="121" font-weight="700" fill="#1D3545">Book</text>
+                  <text x="99" y="137" fill="#536672">__avail</text>
+
+                  <rect x="132" y="102" width="60" height="44" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.4"/>
+                  <text x="162" y="121" font-weight="700" fill="#1D3545">Member</text>
+                  <text x="162" y="137" fill="#536672">__email</text>
+
+                  <rect x="198" y="102" width="46" height="44" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.4"/>
+                  <text x="221" y="121" font-weight="700" fill="#1D3545">Loan</text>
+                  <text x="221" y="137" fill="#536672">due_dt</text>
+
+                  <rect x="250" y="102" width="66" height="44" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.4"/>
+                  <text x="283" y="121" font-weight="700" fill="#1D3545">LoanDetail</text>
+                  <text x="283" y="137" fill="#536672">status</text>
+
+                  <rect x="322" y="102" width="46" height="44" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.4"/>
+                  <text x="345" y="121" font-weight="700" fill="#1D3545">Fine</text>
+                  <text x="345" y="137" fill="#536672">amount</text>
+                </g>
+                <path d="M170 70 L170 86 M36 86 L345 86 M36 86 L36 102 M99 86 L99 102 M162 86 L162 102 M221 86 L221 102 M283 86 L283 102 M345 86 L345 102" fill="none" stroke="#1D3545" stroke-width="1.4"/>
+
+                <!-- DendaStrategy -->
+                <rect x="394" y="8" width="198" height="62" fill="#FAF7F0" stroke="#4D6B59" stroke-width="2"/>
+                <rect x="394" y="8" width="198" height="22" fill="#4D6B59"/>
+                <text x="493" y="23" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#FAF7F0">&lt;&lt;strategy&gt;&gt; DendaStrategy</text>
+                <text x="404" y="52" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#4D6B59">+ hitung_denda(hari, tarif)*</text>
+
+                <rect x="394" y="102" width="94" height="44" fill="#FAF7F0" stroke="#4D6B59" stroke-width="1.5"/>
+                <text x="441" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1D3545">DendaReguler</text>
+                <text x="441" y="136" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#4D6B59">hr * fine_rate</text>
+
+                <rect x="496" y="102" width="96" height="44" fill="#FAF7F0" stroke="#4D6B59" stroke-width="1.5"/>
+                <text x="544" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1D3545">DendaReferensi</text>
+                <text x="544" y="136" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#4D6B59">hr * max(r,2000)</text>
+
+                <path d="M493 70 L493 86 M441 86 L544 86 M441 86 L441 102 M544 86 L544 102" fill="none" stroke="#4D6B59" stroke-width="1.5"/>
+
+                <!-- Bottom Row -->
+                <rect x="8" y="196" width="154" height="106" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.8"/>
+                <rect x="8" y="196" width="154" height="22" fill="#1D3545"/>
+                <text x="85" y="211" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#FAF7F0">&lt;&lt;singleton&gt;&gt; Database</text>
+                <text x="16" y="236" font-family="JetBrains Mono" font-size="9.5" fill="#2C414E">- _instance: Database</text>
+                <text x="16" y="254" font-family="JetBrains Mono" font-size="9.5" fill="#2C414E">+ host, dbname, user</text>
+                <text x="16" y="274" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#B8332A">+ get_instance()</text>
+                <text x="16" y="291" font-family="JetBrains Mono" font-size="9.5" fill="#1D3545">+ connect()</text>
+
+                <rect x="192" y="196" width="204" height="106" fill="#FAF7F0" stroke="#B8332A" stroke-width="2"/>
+                <rect x="192" y="196" width="204" height="22" fill="#B8332A"/>
+                <text x="294" y="211" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#FAF7F0">PerpustakaanManager</text>
+                <text x="200" y="235" font-family="JetBrains Mono" font-size="9.5" fill="#2C414E">+ MAX_BUKU_AKTIF = 3</text>
+                <text x="200" y="252" font-family="JetBrains Mono" font-size="9.5" fill="#2C414E">+ CRUD &amp; get_member_history</text>
+                <text x="200" y="269" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#B8332A">+ pinjam_buku() [ACID]</text>
+                <text x="200" y="286" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#B8332A">+ kembalikan_buku() [ACID]</text>
+
+                <rect x="424" y="196" width="168" height="106" fill="#FAF7F0" stroke="#1D3545" stroke-width="1.8"/>
+                <rect x="424" y="196" width="168" height="22" fill="#1D3545"/>
+                <text x="508" y="211" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#FAF7F0">SistemPerpustakaanApp</text>
+                <text x="432" y="236" font-family="JetBrains Mono" font-size="9.5" fill="#4D6B59">extends tk.Tk</text>
+                <text x="432" y="254" font-family="JetBrains Mono" font-size="9.5" fill="#2C414E">+ mgr: Manager</text>
+                <text x="432" y="272" font-family="JetBrains Mono" font-size="9.5" fill="#2C414E">4 Tab GUI Tkinter</text>
+                <text x="432" y="289" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#1D3545">Nol SQL Langsung</text>
+
+                <line x1="192" y1="250" x2="162" y2="250" stroke="#1D3545" stroke-width="1.8"/>
+                <line x1="424" y1="250" x2="396" y2="250" stroke="#1D3545" stroke-width="1.8"/>
+                <path d="M294 196 L294 166 L493 166 L493 146" fill="none" stroke="#4D6B59" stroke-width="1.8" stroke-dasharray="5 3"/>
+              </svg>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Rofiif · 1 menit]</strong> Terima kasih Davin. Di sisi PBO, seluruh aplikasi disusun ringkas ke dalam 5 file Python agar mudah dibaca dan diuji. Perhatikan pemisahan tanggung jawabnya: main.py hanya mengurus GUI Tkinter dan sama sekali tidak menulis SQL; seluruh SQL terpusat di manager.py, koneksi di db.py, dan entitas OOP di models.py.
+          </aside>
+        </section>
+
+        <!-- SLIDE 6: Penerapan 4 Pilar OOP -->
+        <section data-act="1" data-presenter="Rofiif Zufar Allam (01085240018)">
+          <h2>Penerapan 4 Pilar Pemrograman Berorientasi Objek</h2>
+          <div class="pillar-grid" style="margin-top:8px;">
+            <div class="pillar-cell">
+              <div class="pillar-num">PILAR 01 · ENCAPSULATION</div>
+              <h3>Proteksi Atribut &amp; Validasi Setter</h3>
+              <p style="font-size:18px;margin-bottom:0;">Atribut penting pada <code>Category</code>, <code>Book</code>, dan <code>Member</code> dibuat <em>private</em> (<code>__name</code>, <code>__available_copies</code>, <code>__email</code>, <code>__status</code>). Akses lewat <code>@property</code> setter langsung menolak stok &gt; total atau email tak valid (<code>@uph.edu</code>, <code>budi@uph.</code>, <code>a@b@c.com</code>).</p>
+            </div>
+
+            <div class="pillar-cell">
+              <div class="pillar-num sage">PILAR 02 · ABSTRACTION</div>
+              <h3>Kontrak Abstrak dengan Modul <code>abc</code></h3>
+              <p style="font-size:18px;margin-bottom:0;"><code>BaseModel(ABC)</code> mewajibkan setiap entitas mengimplementasikan <code>validasi()</code>. <code>DendaStrategy(ABC)</code> mewajibkan method abstrak <code>hitung_denda(hari_telat, tarif_harian)</code> sebagai kontrak perhitungan denda.</p>
+            </div>
+
+            <div class="pillar-cell">
+              <div class="pillar-num sage">PILAR 03 · INHERITANCE</div>
+              <h3>Pewarisan Hierarki Model, Strategy &amp; GUI</h3>
+              <p style="font-size:18px;margin-bottom:0;">Enam kelas entitas (<code>Category</code>, <code>Book</code>, <code>Member</code>, <code>Loan</code>, <code>LoanDetail</code>, <code>Fine</code>) mewarisi <code>BaseModel</code>. <code>DendaReguler</code> &amp; <code>DendaReferensi</code> mewarisi <code>DendaStrategy</code>, sedangkan <code>SistemPerpustakaanApp</code> mewarisi <code>tk.Tk</code>.</p>
+            </div>
+
+            <div class="pillar-cell">
+              <div class="pillar-num">PILAR 04 · POLYMORPHISM</div>
+              <h3>Perilaku Dinamis Tanpa Percabangan Berulang</h3>
+              <p style="font-size:18px;margin-bottom:0;">Setiap kelas model meng-<em>override</em> <code>validasi()</code> dengan aturan masing-masing. Di <code>manager.py</code>, <code>kembalikan_buku()</code> cukup memanggil <code>strategi.hitung_denda(hari_telat, fine_rate)</code> secara polimorfik untuk tarif Reguler maupun Referensi.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Rofiif · 1,25 menit]</strong> Keempat pilar OOP diterapkan langsung secara fungsional di kode kami: Encapsulation melalui atribut double-underscore dan property setter (termasuk validasi email ketat), Abstraction lewat ABC pada BaseModel dan DendaStrategy, Inheritance di 6 model plus 2 strategi dan tk.Tk, serta Polymorphism saat manager memanggil hitung_denda secara dinamis.
+          </aside>
+        </section>
+
+        <!-- SLIDE 7: 2 Design Patterns (Singleton & Strategy) -->
+        <section data-act="1" data-presenter="Rofiif Zufar Allam (01085240018)">
+          <h2>2 Design Patterns: Singleton &amp; Strategy</h2>
+          <div class="split-2">
+            <div>
+              <h3>1. Singleton Pattern (<code>db.py</code>)</h3>
+              <p style="font-size:18px;">Kelas <code>Database</code> mengatur <code>__new__()</code> agar file <code>.env</code> cukup dimuat sekali dan satu instance konfigurasi dipakai bersama lewat <code>Database.get_instance()</code>.</p>
+
+              <h3 style="margin-top:24px;">2. Strategy Pattern (<code>models.py</code>)</h3>
+              <p style="font-size:18px;">Memisahkan rumus denda dari alur transaksi di <code>manager.py</code>. <code>pilih_strategi_denda()</code> memilih <code>DendaReguler</code> atau <code>DendaReferensi</code> memakai kolom <code>categories.fine_rate</code> dari PostgreSQL.</p>
+              <p style="font-size:17px;color:var(--sage);"><strong>Aman di edge case:</strong> Jika kategori memiliki <code>fine_rate = 0</code>, record <code>fines</code> tidak dibuat sehingga <code>CHECK (amount &gt; 0)</code> tidak pernah error.</p>
+            </div>
+
+            <div class="cli-sheet">
+              <div><span class="cli-comment"># db.py · Singleton Pattern</span></div>
+              <div><span class="cli-kw">class</span> Database:</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;_instance = <span class="cli-kw">None</span></div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cli-kw">def</span> __new__(cls):</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cli-kw">if</span> cls._instance <span class="cli-kw">is None</span>:</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cls._instance = super().__new__(cls)</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;load_dotenv(<span class="cli-comment">".env"</span>)</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cli-kw">return</span> cls._instance</div>
+              <div class="cli-out">
+                <div><span class="cli-comment"># models.py · Strategy Pattern</span></div>
+                <div><span class="cli-kw">class</span> DendaReguler(DendaStrategy):</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cli-kw">def</span> hitung_denda(self, hari, tarif=1000):</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cli-kw">return</span> 0 <span class="cli-kw">if</span> hari &lt;= 0 <span class="cli-kw">else</span> hari * int(tarif)</div>
+                <div style="margin-top:6px;"><span class="cli-kw">class</span> DendaReferensi(DendaStrategy):</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cli-kw">def</span> hitung_denda(self, hari, tarif=2000):</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cli-kw">return</span> 0 <span class="cli-kw">if</span> hari &lt;= 0 <span class="cli-kw">else</span> hari * max(int(tarif), 2000)</div>
+              </div>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Rofiif · 1,25 menit]</strong> Kami menerapkan dua design pattern. Singleton di db.py memastikan konfigurasi koneksi .env dimuat sekali dan seragam di seluruh modul. Strategy Pattern di models.py memisahkan logika denda dari manager.py, sekaligus membaca tarif fine_rate langsung dari database dan aman saat fine_rate bernilai nol.
+          </aside>
+        </section>
+
+        <!-- SLIDE 8: 12 Unit Test (unittest) & Live Stress Test -->
+        <section data-act="1" data-presenter="Rofiif Zufar Allam (01085240018)">
+          <h2>Unit Testing (12/12 PASS) &amp; Uji Integrasi Live</h2>
+          <div class="split-wide-left">
+            <div class="atlas-plate">
+              <div class="plate-caption">
+                <span>Distribusi 12 Unit Test · test_app.py</span>
+                <span>unittest · 0,001 detik</span>
+              </div>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-label">Validasi 6 Model &amp; Setter<span class="bar-sub">Category, Book, Member, Loan, Fine</span></div>
+                  <div class="bar-track"><div class="bar-fill crimson" style="width:100%;"></div></div>
+                  <div class="bar-val" style="color:var(--crimson);">5 / 5 OK</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label">Strategy &amp; Polymorphism<span class="bar-sub">Reguler, Referensi, fine_rate=0</span></div>
+                  <div class="bar-track"><div class="bar-fill sage" style="width:60%;"></div></div>
+                  <div class="bar-val" style="color:var(--sage);">3 / 3 OK</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label">Transaksi ACID &amp; ROLLBACK<span class="bar-sub">DummyConn: inactive, stok 0, commit</span></div>
+                  <div class="bar-track"><div class="bar-fill sage" style="width:60%;"></div></div>
+                  <div class="bar-val" style="color:var(--sage);">3 / 3 OK</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label">Singleton Database<span class="bar-sub">assertIs(get_instance(), ...)</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:20%;"></div></div>
+                  <div class="bar-val">1 / 1 OK</div>
+                </div>
+              </div>
+              <p style="font-size:15px;margin-top:16px;margin-bottom:0;color:var(--sage);"><strong>+ 7 Skenario Live Stress Test</strong> langsung ke PostgreSQL 18 (FK <code>RESTRICT</code>, batas 3 buku, <code>unpaid</code> block, trigger, &amp; <code>fine_rate=0</code>): <strong>100% lulus</strong>.</p>
+            </div>
+
+            <div class="cli-sheet">
+              <div><span class="cli-prompt">$ </span>.venv/bin/python -m unittest test_app.py -v</div>
+              <div class="cli-out">
+                test_book_stok_melebihi_total_ditolak ... ok<br>
+                test_category_kosong_ditolak ... ok<br>
+                test_database_singleton ... ok<br>
+                test_denda_referensi ... ok<br>
+                test_denda_reguler ... ok<br>
+                test_fine_harus_positif ... ok<br>
+                test_loan_jatuh_tempo_sebelum_pinjam ... ok<br>
+                test_member_email_tidak_valid_ditolak ... ok<br>
+                test_pilih_strategi_denda ... ok<br>
+                test_pinjam_ditolak_jika_anggota_tidak_aktif ... ok<br>
+                test_pinjam_rollback_saat_stok_habis ... ok<br>
+                test_pinjam_sukses_commit ... ok<br>
+                --------------------------------------------------<br>
+                <strong style="color:#E3A79E;">Ran 12 tests in 0.001s · OK</strong>
+              </div>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Rofiif · 1 menit]</strong> Seluruh method kritis diuji otomatis lewat 12 unit test menggunakan unittest. Untuk menguji jalur ROLLBACK dan COMMIT tanpa mengubah data asli PostgreSQL, kami memakai DummyConn ringan. Seluruh 12 test lulus dalam 0,001 detik, ditambah 7 skenario uji integrasi live. Selanjutnya demo langsung aplikasi akan dibawakan oleh Firmansya.
+          </aside>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- BABAK 3: MUHAMMAD FIRMANSYA EFFENDI (Slide 9-11 · ~4 menit)  -->
+        <!-- ============================================================ -->
+
+        <!-- SLIDE 9: Skenario Demo Live 6 Langkah -->
+        <section class="slide-contours" data-act="2" data-presenter="Muhammad Firmansya Effendi (01085250020)">
+          <h2>Skenario Demo Live Aplikasi (6 Langkah · ~4 Menit)</h2>
+          <div class="atlas-plate">
+            <div class="plate-caption">
+              <span>Alur Demonstrasi Langsung GUI Tkinter + PostgreSQL 18</span>
+              <span>Live Verification</span>
+            </div>
+            <table class="atlas-table">
+              <thead>
+                <tr>
+                  <th style="width:7%;">No</th>
+                  <th style="width:23%;">Tab / Terminal</th>
+                  <th style="width:41%;">Aktivitas yang Didemonstrasikan</th>
+                  <th style="width:29%;">Poin SBD / PBO Terbukti</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono"><strong>01</strong></td>
+                  <td><strong>Tab 1: Buku &amp; Kategori</strong></td>
+                  <td>CRUD Kategori &amp; Buku, cari buku, uji hapus kategori yang masih dipakai.</td>
+                  <td><span class="badge-sage">CRUD + FK RESTRICT</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>02</strong></td>
+                  <td><strong>Tab 2: Anggota</strong></td>
+                  <td>CRUD Anggota, uji email salah, lalu klik <em>Lihat Riwayat Peminjaman</em> <code>MEM-001</code>.</td>
+                  <td><span class="badge-sage">Setter OOP + 5-Table JOIN</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>03</strong></td>
+                  <td><strong>Tab 3: Pinjam (ACID)</strong></td>
+                  <td>Uji blokir <code>MEM-005</code> (<code>inactive</code>), lalu pinjam buku untuk <code>MEM-002</code>.</td>
+                  <td><span class="badge-win">Validasi + ACID ROLLBACK</span></td>
+                </tr>
+                <tr class="is-highlight">
+                  <td class="mono"><strong>04</strong></td>
+                  <td><strong>Tab 3: Kembali &amp; Denda</strong></td>
+                  <td>Kembalikan <strong>Loan #5</strong> (Referensi, telat 3 hr) &rarr; denda <strong>Rp6.000</strong> &rarr; klik Lunasi.</td>
+                  <td><span class="badge-win">Trigger + Strategy Pattern</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>05</strong></td>
+                  <td><strong>Tab 4: Laporan</strong></td>
+                  <td>Tampilkan Buku Terpopuler, Peminjaman/Bulan, &amp; Anggota di Atas Rata-Rata.</td>
+                  <td><span class="badge-sage">Agregasi &amp; Subquery HAVING</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>06</strong></td>
+                  <td><strong>Terminal</strong></td>
+                  <td>Jalankan <code>.venv/bin/python -m unittest test_app.py -v</code>.</td>
+                  <td><span class="badge-sage">12 / 12 Unit Test PASS</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="leg-flow">
+              <span class="leg-chip depot">1. Master CRUD</span>
+              <span class="leg-chip">2. Riwayat 5-JOIN</span>
+              <span class="leg-chip peak">3. Pinjam ACID</span>
+              <span class="leg-chip peak">4. Kembali + Trigger + Rp6.000</span>
+              <span class="leg-chip">5. 3 Laporan SQL</span>
+              <span class="leg-chip depot">6. 12/12 unittest</span>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Firmansya · 1 menit]</strong> Terima kasih Rofiif. Sekarang saya akan memandu demo live dalam 6 langkah berurutan: mulai dari CRUD dan proteksi FK RESTRICT di Tab 1, Riwayat 5-table JOIN di Tab 2, uji ROLLBACK anggota nonaktif dan COMMIT peminjaman di Tab 3, pengembalian Loan #5 yang memicu trigger dan denda Rp6.000, lalu 3 laporan agregasi dan eksekusi 12 unit test di terminal.
+          </aside>
+        </section>
+
+        <!-- SLIDE 10: Eksekusi Demo Live & Bukti Integrasi -->
+        <section data-act="2" data-presenter="Muhammad Firmansya Effendi (01085250020)">
+          <h2>Eksekusi Live: Aplikasi, PostgreSQL &amp; Terminal</h2>
+          <div class="split-2">
+            <div>
+              <p>Seluruh proyek dapat langsung dijalankan ulang secara deterministik di perangkat mana pun melalui skrip SQL <em>idempotent</em> dan virtual environment Python.</p>
+              <div class="atlas-plate" style="margin-top:20px;">
+                <div class="plate-caption">
+                  <span>Verifikasi Demo Loan #5</span>
+                  <span>Referensi · 3 Hari Telat</span>
+                </div>
+                <div class="compare-stack" style="margin-bottom:0;">
+                  <div class="compare-line">
+                    <div>
+                      <div class="state-tag pruned">SEBELUM PENGEMBALIAN</div>
+                      <div class="big-figure" style="font-size:38px;color:var(--ink-muted);">borrowed</div>
+                    </div>
+                    <div class="compare-note">Database System Concepts<br>Stok tersedia: <strong>2 / 3</strong></div>
+                  </div>
+                  <div class="compare-line">
+                    <div>
+                      <div class="state-tag optimal">SESUDAH PENGEMBALIAN</div>
+                      <div class="big-figure optimal" style="font-size:38px;">Rp6.000</div>
+                    </div>
+                    <div class="compare-note"><code>loans.status</code> = <strong>returned</strong> (trigger)<br>Stok: <strong>3 / 3</strong> · 3 hr &times; Rp2.000</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cli-sheet">
+              <div><span class="cli-comment"># 1. Re-seed skema 6 tabel + trigger + data awal</span></div>
+              <div><span class="cli-prompt">$ </span>psql -U postgres -d perpustakaan_db -f sql/01_schema_seed.sql</div>
+              <div style="margin-top:12px;"><span class="cli-comment"># 2. Jalankan aplikasi desktop Tkinter (4 Tab)</span></div>
+              <div><span class="cli-prompt">$ </span>.venv/bin/python main.py</div>
+              <div style="margin-top:12px;"><span class="cli-comment"># 3. Jalankan 12 unit test otomatis</span></div>
+              <div><span class="cli-prompt">$ </span>.venv/bin/python -m unittest test_app.py -v</div>
+              <div class="cli-out">
+                CREATE TABLE (x6) · CREATE TRIGGER trg_status_pinjam<br>
+                INSERT seed: 4 kategori, 6 buku, 5 anggota, 5 transaksi<br>
+                <strong style="color:#E3A79E;">[LIVE DEMO] Switch window ke aplikasi Tkinter &amp; Terminal</strong>
+              </div>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Firmansya · 2 menit LIVE DEMO]</strong> [Berpindah ke window aplikasi Tkinter dan jalankan langkah 1 sampai 6 pada Slide 9: tunjukkan CRUD, FK RESTRICT, Riwayat MEM-001, blokir MEM-005, pinjam MEM-002, kembalikan Loan #5 hingga muncul denda Rp6.000 dan status loans otomatis returned, cek 3 laporan, lalu jalankan unittest di terminal.]
+          </aside>
+        </section>
+
+        <!-- SLIDE 11: Kesimpulan, Repository & Penutup -->
+        <section class="slide-contours" data-act="2" data-presenter="Muhammad Firmansya Effendi (01085250020)">
+          <h2>Kesimpulan &amp; Penutup</h2>
+          <div class="split-2">
+            <div>
+              <h3>Ringkasan Capaian Proyek</h3>
+              <ul class="point-list" style="margin-top:14px;">
+                <li>
+                  <svg class="point-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                  <div><strong>SBD 3NF &amp; ACID Tuntas:</strong> 6 tabel berelasi, constraint lengkap, trigger <code>trg_status_pinjam</code>, 4 query kompleks, dan transaksi <code>FOR UPDATE</code> + <code>ROLLBACK</code>.</div>
+                </li>
+                <li>
+                  <svg class="point-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                  <div><strong>PBO Bersih &amp; Teruji:</strong> 4 pilar OOP, 2 Design Patterns (Singleton &amp; Strategy), pemisahan UI dari SQL, serta <strong>12/12 unit test PASS</strong>.</div>
+                </li>
+                <li>
+                  <svg class="point-icon sage" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                  <div><strong>11/11 Deliverable Lengkap:</strong> Laporan terintegrasi SBD &amp; PBO, ERD, UML, skrip SQL, source code GitHub, dan demo live.</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="divider-left">
+              <h3>Repository &amp; Pengembangan</h3>
+              <ul class="point-list" style="margin-top:14px;">
+                <li>
+                  <svg class="point-icon sage" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  <div><strong>Repository GitHub (Public):</strong><br><code style="font-size:15px;">github.com/zufaralam02/sistem-perpustakaan</code></div>
+                </li>
+                <li>
+                  <svg class="point-icon sage" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  <div><strong>Pengembangan Lanjutan:</strong> Autentikasi peran petugas/admin, ekspor laporan PDF/Excel, dan pengingat jatuh tempo otomatis.</div>
+                </li>
+              </ul>
+              <p style="margin-top:24px;font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--crimson);">Terima Kasih · Sesi Tanya Jawab</p>
+            </div>
+          </div>
+
+          <div class="team-grid">
+            <div>
+              <div class="member-name">Davin Safero</div>
+              <div class="member-nim">01085250016 · Babak 1 (SBD)</div>
+            </div>
+            <div>
+              <div class="member-name">Rofiif Zufar Allam</div>
+              <div class="member-nim">01085240018 · Babak 2 (PBO)</div>
+            </div>
+            <div>
+              <div class="member-name">Muhammad Firmansya Effendi</div>
+              <div class="member-nim">01085250020 · Babak 3 (Demo)</div>
+            </div>
+            <div>
+              <div class="member-name">Yohannes Bandung Bondowoso</div>
+              <div class="member-nim absent">01085250015 · Tim (Berhalangan Hadir)</div>
+            </div>
+          </div>
+          <aside class="notes">
+            <strong>[Firmansya · 1 menit]</strong> Sebagai penutup, seluruh 11 komponen proyek UAS terintegrasi SBD dan PBO telah kami selesaikan dan publikasikan di GitHub. Sekian presentasi dan demo dari kelompok kami, terima kasih, kami persilakan Bapak dan Ibu dosen untuk sesi tanya jawab.
+          </aside>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Atlas Footer & Interactive Controls -->
+  <footer class="atlas-footer" aria-label="Status Presentasi dan Kontrol Navigasi">
+    <div class="footer-left">
+      <span class="presenter-pill" id="presenterLabel">Davin Safero (01085250016)</span>
+      <span class="affiliation">S1 Informatika · Fakultas AI &amp; Data Science · Universitas Pelita Harapan</span>
+    </div>
+    <div class="footer-controls">
+      <button class="nav-btn" id="btnOverview" type="button" title="Mode Ringkasan Slide (Tekan O)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5"/><rect x="9.5" y="1.5" width="5" height="5"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/></svg>
+        <span class="btn-label">Peta Slide</span>
+      </button>
+      <button class="nav-btn" id="btnPrev" type="button" aria-label="Slide sebelumnya">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        <span class="btn-label">Prev</span>
+      </button>
+      <span class="slide-counter" id="slideCounter">01 / 11</span>
+      <button class="nav-btn" id="btnNext" type="button" aria-label="Slide berikutnya">
+        <span class="btn-label">Next</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    const deck = new Reveal({
+      width: 1440,
+      height: 776,
+      margin: 0,
+      minScale: 0.2,
+      maxScale: 2.0,
+      center: false,
+      hash: true,
+      controls: false,
+      progress: false,
+      slideNumber: false,
+      scrollActivationWidth: null,
+      transition: 'fade',
+      transitionSpeed: 'fast',
+      plugins: [RevealNotes]
+    });
+
+    const actButtons = Array.from(document.querySelectorAll('.act-btn'));
+    const presenterLabel = document.getElementById('presenterLabel');
+    const slideCounter = document.getElementById('slideCounter');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnOverview = document.getElementById('btnOverview');
+
+    function syncChrome(event) {
+      const current = event && event.currentSlide ? event.currentSlide : deck.getCurrentSlide();
+      const total = deck.getTotalSlides();
+      const idx = deck.getIndices().h;
+      const act = current ? current.getAttribute('data-act') : '0';
+      const presenter = current ? current.getAttribute('data-presenter') : 'Davin Safero (01085250016)';
+
+      actButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-act') === act;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-current', active ? 'step' : 'false');
+      });
+
+      presenterLabel.textContent = presenter;
+      slideCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      btnPrev.disabled = idx === 0;
+      btnNext.disabled = idx >= total - 1;
+    }
+
+    actButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetSlide = Number(btn.getAttribute('data-slide'));
+        deck.slide(targetSlide);
+      });
+    });
+
+    btnPrev.addEventListener('click', () => deck.prev());
+    btnNext.addEventListener('click', () => deck.next());
+    btnOverview.addEventListener('click', () => deck.toggleOverview());
+
+    deck.initialize().then(() => {
+      syncChrome();
+      deck.on('slidechanged', syncChrome);
+    });
+  </script>
+</body>
+</html>
