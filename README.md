@@ -4,9 +4,9 @@ Aplikasi desktop manajemen perpustakaan untuk Proyek UAS Terintegrasi **Sistem B
 
 ## Anggota Kelompok
 1. Yohannes Bandung Bondowoso (`01085250015`)
-2. Davin Safero (`01085250016`)
+2. Davin Savero (`01085250016`)
 3. Rofiif Zufar Allam (`01085240018`)
-4. Muhammad Firmansya Effendi (`01085250020`)
+4. Muhammad Firmansyah Effendi (`01085250020`)
 
 ## Struktur Proyek
 ```text

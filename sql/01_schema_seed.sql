@@ -111,9 +111,9 @@ INSERT INTO books (isbn, title, author, category_id, total_copies, available_cop
 
 INSERT INTO members (member_code, full_name, email, phone, status) VALUES
 ('MEM-001', 'Yohannes Bandung Bondowoso', 'yohannes@uph.edu', '08121000001', 'active'),
-('MEM-002', 'Davin Safero', 'davin@uph.edu', '08121000002', 'active'),
+('MEM-002', 'Davin Savero', 'davin@uph.edu', '08121000002', 'active'),
 ('MEM-003', 'Rofiif Zufar Allam', 'rofiif@uph.edu', '08121000003', 'active'),
-('MEM-004', 'Muhammad Firmansya Effendi', 'firmansya@uph.edu', '08121000004', 'active'),
+('MEM-004', 'Muhammad Firmansyah Effendi', 'firmansyah@uph.edu', '08121000004', 'active'),
 ('MEM-005', 'Nadia Kusuma', 'nadia@uph.edu', '08121000005', 'inactive');
 
 -- Data transaksi contoh (3 transaksi selesai + 2 transaksi aktif)
